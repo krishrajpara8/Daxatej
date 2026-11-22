@@ -105,6 +105,11 @@ html {
   scroll-padding-top: calc(var(--header-height) + 20px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
 }
 
 body {
@@ -114,9 +119,14 @@ body {
   line-height: 1.6;
   font-weight: 400;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-img, picture, svg {
+img, picture, svg, video, canvas {
   display: block;
   max-width: 100%;
   height: auto;
@@ -2332,27 +2342,30 @@ textarea.input-control {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     position: relative;
-  }
-
-  .tech-table-wrapper::after {
-    content: '← Swipe horizontally to view full monograph specifications →';
-    display: block;
-    padding: 6px 12px;
-    font-size: 0.72rem;
-    color: var(--color-text-muted);
-    background-color: var(--color-bg-subtle);
-    border-top: 1px dashed var(--color-border-subtle);
-    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .spec-table {
-    min-width: 480px;
+    width: 100%;
+    min-width: 100%;
+    table-layout: auto;
   }
 
   .spec-table th,
   .spec-table td {
-    padding: 0.7rem 0.85rem;
-    font-size: 0.8rem;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.785rem;
+    word-break: break-word;
+  }
+
+  .spec-table td:first-child {
+    width: 44%;
+  }
+
+  .spec-table td:last-child {
+    width: 56%;
   }
 
   /* Workflow & Logistics */
@@ -2474,12 +2487,24 @@ textarea.input-control {
 
   .top-notice-right {
     width: 100%;
-    justify-content: space-between;
-    gap: var(--space-xs);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px 12px;
   }
 
   .top-contact-link {
     font-size: 0.72rem;
+  }
+
+  .top-email-text {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: middle;
   }
 
   .copy-pill-btn {
@@ -2488,18 +2513,31 @@ textarea.input-control {
     min-height: 28px;
   }
 
+  .brand {
+    gap: 8px;
+    max-width: calc(100% - 52px);
+    overflow: hidden;
+  }
+
   .brand-icon-wrap {
     width: 36px;
     height: 36px;
+    flex-shrink: 0;
   }
 
   .brand-title {
-    font-size: 0.98rem;
+    font-size: 0.925rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .brand-subtitle {
-    font-size: 0.6rem;
-    letter-spacing: 0.05em;
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hero-guarantees {
@@ -3303,6 +3341,185 @@ textarea.input-control {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   20. STRICT MOBILE SCREEN-FIT & ZERO-OVERFLOW SAFEGUARDS
+   Ensures the website always opens exactly to device width on all phones
+   ========================================================================== */
+html, body {
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+/* Universal width safety on all structural containers */
+.container,
+.section,
+.main-header,
+.top-notice-bar,
+.site-footer,
+.hero-section,
+.about-grid,
+.pillars-strip,
+.product-grid,
+.tech-pane,
+.tech-pane-full,
+.tech-matrix-section,
+.tech-silica-header-grid,
+.tech-silica-lead,
+.tech-silica-meta,
+.workflow-grid,
+.ports-matrix-grid,
+.incoterms-grid,
+.rfq-layout {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure all flex and grid children can shrink */
+.tech-pane.active > *,
+.tech-pane-full.active > *,
+.hero-grid > *,
+.product-card,
+.product-body,
+.product-spec-row,
+.spec-val {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+/* Strict mobile adjustments */
+@media (max-width: 768px) {
+  /* Fix 2-column monograph tables (SSG, MCC, Polymers) to fit screen width */
+  .spec-table {
+    width: 100% !important;
+    min-width: 100% !important;
+    table-layout: auto !important;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 0.6rem 0.65rem !important;
+    font-size: 0.785rem !important;
+    word-break: break-word !important;
+  }
+
+  .spec-table td:first-child {
+    width: 44% !important;
+  }
+
+  .spec-table td:last-child {
+    width: 56% !important;
+  }
+
+  /* Table wrapper constraint */
+  .tech-table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    display: block !important;
+  }
+
+  /* Colloidal Silica 10-grade matrix horizontal scroll containment */
+  .colloidal-matrix-table {
+    min-width: 820px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .colloidal-matrix-table th,
+  .colloidal-matrix-table td {
+    padding: 0.5rem 0.45rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  .colloidal-matrix-table th:first-child,
+  .colloidal-matrix-table td:first-child {
+    min-width: 155px !important;
+    font-size: 0.75rem !important;
+    padding: 0.5rem 0.55rem !important;
+  }
+
+  /* Floating widget positioning */
+  .floating-trade-widget {
+    bottom: 16px !important;
+    right: 14px !important;
+    max-width: 100% !important;
+  }
+
+  .floating-trade-panel {
+    width: calc(100vw - 28px) !important;
+    max-width: 320px !important;
+    right: 0 !important;
+  }
+
+  /* Modal on mobile */
+  .modal-dialog {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+    margin: 12px auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Brand title fits without overflow on smallest phones (320px - 390px) */
+  .brand {
+    gap: 8px !important;
+    max-width: calc(100% - 52px) !important;
+    overflow: hidden !important;
+  }
+
+  .brand-icon-wrap {
+    width: 36px !important;
+    height: 36px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .brand-title {
+    font-size: 0.925rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .brand-subtitle {
+    font-size: 0.58rem !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* Top notice bar clean wrap */
+  .top-notice-right {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 12px !important;
+    justify-content: flex-start !important;
+  }
+
+  .top-email-text {
+    max-width: 145px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  /* Single column for features grid on small phone */
+  .tech-silica-features-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 
 
 
