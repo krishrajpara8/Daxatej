@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <title>Admin Portal — Daxatej Global Exports | Trade Desk</title>
+  <meta name="description" content="Official administrative dashboard for Daxatej Global export operations, catalog management, and commercial inquiry processing.">
+
+  <!-- Brand Icons -->
+  <link rel="icon" type="image/svg+xml" href="images/brand_icon.svg">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Newsreader, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Admin Stylesheet -->
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. AUTHENTICATION GATEWAY OVERLAY
+       ========================================================================= -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card">
+      <div class="auth-logo-box">
+        <img src="images/brand_icon.png" alt="Daxatej Global Emblem" width="68" height="68">
+      </div>
+      <h2>Daxatej Global</h2>
+      <p>Export Trade Desk &bull; Administration Console</p>
+
+      <div class="auth-alert" id="authAlert" role="alert"></div>
+
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">Admin Username</label>
+          <input type="text" id="loginUsername" class="form-control" value="admin" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Access Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••••••" required autocomplete="current-password">
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; margin-top: 4px;">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="loginRemember" checked>
+            <span>Remember on this device</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; min-height: 44px;">
+          Sign In to Portal
+        </button>
+      </form>
+
+      <div class="auth-credentials-hint">
+        Default Access: <strong>admin</strong> &bull; <strong>admin@daxatej2026</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. MAIN ADMIN LAYOUT
+       ========================================================================= -->
+  <div class="admin-layout">
+
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand">
+          <img src="images/brand_icon.png" alt="Daxatej Brand Icon" class="sidebar-logo">
+          <div class="sidebar-brand-text">
+            <h2>DAXATEJ <span>/</span> GLOBAL</h2>
+            <p>Admin Portal</p>
+          </div>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close Sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-title">Operations</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a class="sidebar-link active" data-tab="dashboard">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Dashboard</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" data-tab="inquiries">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>RFQ Leads</span>
+              </span>
+              <span class="nav-badge" id="sidebarInquiryBadge" style="display: none;">0</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" data-tab="products">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                <span>Product Catalog</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" data-tab="add-product">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                <span>Add Product</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-group-title">System &amp; Settings</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a class="sidebar-link" data-tab="settings">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                <span>Configuration</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                <span>Live Website</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-info">
+            <div class="user-avatar">DG</div>
+            <div>
+              <div class="user-name">Trade Desk</div>
+              <div class="user-role">Rajkot HQ (360410)</div>
+            </div>
+          </div>
+          <button type="button" class="logout-btn" id="adminLogoutBtn" title="Sign Out of Admin Console">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      <!-- Topbar Header -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="Toggle Navigation Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="topbar-page-title">
+            <h1 id="topbarTitle">Executive Overview</h1>
+            <p id="topbarSub">Consolidated commercial metrics &amp; active trade desk activity</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="system-status-chip">
+            <span class="status-dot"></span>
+            Sync Active
+          </span>
+          <span class="topbar-clock" id="topbarClock">--:--:-- IST</span>
+          <a href="index.html" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Public Site
+          </a>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="admin-content">
+
+        <!-- ===================================================================
+             VIEW 1: DASHBOARD
+             =================================================================== -->
+        <section class="admin-view active" id="view-dashboard">
+          <!-- Metric Stat Cards -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div>
+                <div class="metric-label">Active Catalog Products</div>
+                <div class="metric-value" id="metricTotalProd">0</div>
+                <div class="metric-subtext">Live on public portal</div>
+              </div>
+              <div class="metric-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div>
+                <div class="metric-label">Pharma Excipients</div>
+                <div class="metric-value" id="metricPharma">0</div>
+                <div class="metric-subtext">USP / BP / EP / IP Compliant</div>
+              </div>
+              <div class="metric-icon-box bronze">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div>
+                <div class="metric-label">Specialty Chemicals</div>
+                <div class="metric-value" id="metricChemical">0</div>
+                <div class="metric-subtext">Industrial Process Compounds</div>
+              </div>
+              <div class="metric-icon-box gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div>
+                <div class="metric-label">Total Commercial Inquiries</div>
+                <div class="metric-value" id="metricTotalInq">0</div>
+                <div class="metric-subtext" id="metricNewInqBadge">0 New Unread</div>
+              </div>
+              <div class="metric-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Action Banner -->
+          <div class="action-banner">
+            <div>
+              <h3>Commercial Export Control Center</h3>
+              <p>Directly manage international buyer requests, update pharmacopeia specifications, and dispatch quotations.</p>
+            </div>
+            <div class="banner-btns">
+              <button type="button" class="btn btn-secondary btn-switch-tab" data-tab="inquiries">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path></svg>
+                Manage Leads
+              </button>
+              <button type="button" class="btn btn-primary btn-switch-tab" data-tab="add-product">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add New Product
+              </button>
+            </div>
+          </div>
+
+          <!-- 2-Column Responsive Dashboard Split -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+            <!-- Left: Recent Incoming Leads -->
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>Recent Commercial Inquiries</h3>
+                <button type="button" class="btn btn-outline btn-sm btn-switch-tab" data-tab="inquiries">
+                  View All
+                </button>
+              </div>
+              <div class="card-body" id="dashboardRecentInquiries">
+                <!-- Populated via admin.js -->
+              </div>
+            </div>
+
+            <!-- Right: Product Catalog Summary -->
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>Active Export Catalog</h3>
+                <button type="button" class="btn btn-outline btn-sm btn-switch-tab" data-tab="products">
+                  Manage Catalog
+                </button>
+              </div>
+              <div class="card-body" id="dashboardProductList">
+                <!-- Populated via admin.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 2: PRODUCT CATALOG (CRUD)
+             =================================================================== -->
+        <section class="admin-view" id="view-products">
+          <div class="admin-card">
+            <div class="card-header">
+              <h3>Export Products Management</h3>
+              <div class="card-header-actions">
+                <button type="button" class="btn btn-primary btn-sm btn-switch-tab" data-tab="add-product">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  Add Product
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <!-- Toolbar -->
+              <div class="toolbar-row">
+                <div class="search-input-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="productSearchInput" placeholder="Search by name, CAS, or standard...">
+                </div>
+
+                <div class="filter-pills">
+                  <button type="button" class="filter-pill prod-filter-pill active" data-category="all">All</button>
+                  <button type="button" class="filter-pill prod-filter-pill" data-category="pharma">Pharma Excipients</button>
+                  <button type="button" class="filter-pill prod-filter-pill" data-category="chemical">Specialty Chemicals</button>
+                </div>
+              </div>
+
+              <!-- Product Table -->
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Category</th>
+                      <th>CAS / HS Code</th>
+                      <th>Pharmacopeia Grade</th>
+                      <th>Export Packaging</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productsTableBody">
+                    <!-- Populated via admin.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 3: ADD / EDIT PRODUCT FORM
+             =================================================================== -->
+        <section class="admin-view" id="view-add-product">
+          <div class="admin-card">
+            <div class="card-header">
+              <h3 id="formProductHeading">Add New Export Product</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnCancelProduct">
+                Back to Catalog
+              </button>
+            </div>
+
+            <div class="card-body">
+              <form id="productForm">
+                <input type="hidden" id="prodId">
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="prodName">Commercial Product Name <span class="required">*</span></label>
+                    <input type="text" id="prodName" class="form-control" placeholder="e.g. Sodium Starch Glycolate" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prodLatin">Chemical Monograph / Latin / Alternate Name</label>
+                    <input type="text" id="prodLatin" class="form-control" placeholder="e.g. Sodium Carboxymethyl Starch Type A">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="prodCategory">Trade Category</label>
+                    <select id="prodCategory" class="form-control">
+                      <option value="pharma">Pharmaceutical Excipient</option>
+                      <option value="chemical">Specialty Industrial Chemical</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prodCas">CAS Number or HS Code</label>
+                    <input type="text" id="prodCas" class="form-control" placeholder="e.g. CAS: 9063-38-1 or HS: 39123900">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="prodGrade">Pharmacopeia Grade / Quality Standard</label>
+                    <input type="text" id="prodGrade" class="form-control" placeholder="e.g. USP-NF / BP / EP / IP">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prodApplication">Primary Industrial Application</label>
+                    <input type="text" id="prodApplication" class="form-control" placeholder="e.g. Superdisintegrant for Solid Dosage Formulations">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="prodPackaging">Standard Export Packaging</label>
+                    <input type="text" id="prodPackaging" class="form-control" placeholder="e.g. 25 kg Net Fiber Drums with PE Liners">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prodImage">Product Image Asset</label>
+                    <select id="prodImage" class="form-control">
+                      <option value="images/pharma_excipients_powder.jpg">Pharma Excipient Powder (SSG, MCC, Croscarmellose)</option>
+                      <option value="images/colloidal_silica_glidant.jpg">Colloidal Silica Aqueous Sol / Dispersions</option>
+                      <option value="images/ready_mix_coating_polymers.jpg">Ready Mix. Tablet Coating Polymers</option>
+                      <option value="images/methacrylic_coating_polymers.jpg">Methacrylic Enteric Polymers (L-100, L-100-55, L30 D)</option>
+                      <option value="images/industrial_chemicals_drums.jpg">Specialty Industrial Chemicals (Drums &amp; Bags)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <label for="prodSynopsis">Commercial Synopsis &amp; Physicochemical Overview</label>
+                  <textarea id="prodSynopsis" class="form-control" placeholder="Brief technical summary describing the mechanism, benefits, dissolution profile, and quality advantages..."></textarea>
+                </div>
+
+                <!-- Laboratory Specification Parameters Builder -->
+                <div style="border-top: 1px solid var(--admin-border); padding-top: 20px; margin-top: 20px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                    <div>
+                      <strong style="font-size: 0.95rem;">Laboratory Specifications &amp; COA Limits</strong>
+                      <p class="helper-text">Add analytical parameters for this product's technical sheet on the website.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnAddSpecRow">
+                      + Add Parameter Row
+                    </button>
+                  </div>
+
+                  <div class="spec-builder-list" id="specRowsContainer">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+                  <button type="button" class="btn btn-outline" id="btnCancelProduct2" onclick="switchTab('products')">Cancel</button>
+                  <button type="submit" class="btn btn-primary" style="min-width: 160px;">Save Product to Live Catalog</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 4: INQUIRIES & RFQ LEADS
+             =================================================================== -->
+        <section class="admin-view" id="view-inquiries">
+          <div class="admin-card">
+            <div class="card-header">
+              <h3>Commercial RFQ Leads &amp; Consignment Inquiries</h3>
+              <div class="card-header-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Export CSV
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnAddSampleInquiry">
+                  + Add Test Lead
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <!-- Toolbar -->
+              <div class="toolbar-row">
+                <div class="search-input-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="inquirySearchInput" placeholder="Search by buyer name, company, email or product...">
+                </div>
+
+                <div class="filter-pills">
+                  <button type="button" class="filter-pill inq-filter-pill active" data-status="all">All</button>
+                  <button type="button" class="filter-pill inq-filter-pill" data-status="new">New</button>
+                  <button type="button" class="filter-pill inq-filter-pill" data-status="contacted">Contacted</button>
+                  <button type="button" class="filter-pill inq-filter-pill" data-status="quoted">Quoted</button>
+                  <button type="button" class="filter-pill inq-filter-pill" data-status="closed">Closed</button>
+                </div>
+              </div>
+
+              <!-- Inquiries Table -->
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Buyer / Company</th>
+                      <th>Contact Coordinates</th>
+                      <th>Product &amp; Volume</th>
+                      <th>Destination</th>
+                      <th>Status</th>
+                      <th style="text-align: right;">Quick Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inquiriesTableBody">
+                    <!-- Populated via admin.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 5: SETTINGS & CONFIGURATION
+             =================================================================== -->
+        <section class="admin-view" id="view-settings">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+            <!-- Left: Communications & API Credentials -->
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>Trade Desk Contact Coordinates</h3>
+              </div>
+              <div class="card-body">
+                <form id="settingsForm">
+                  <div class="form-group" style="margin-bottom: 14px;">
+                    <label for="cfgWhatsapp">Official Trade WhatsApp Number</label>
+                    <input type="text" id="cfgWhatsapp" class="form-control" placeholder="917048632009">
+                    <span class="helper-text">Include country code without + or dashes (e.g. 917048632009).</span>
+                  </div>
+
+                  <div class="form-group" style="margin-bottom: 14px;">
+                    <label for="cfgEmail">Official Trade Email Address</label>
+                    <input type="email" id="cfgEmail" class="form-control" placeholder="daxatej.global@gmail.com">
+                    <span class="helper-text">Primary recipient for commercial RFQ notifications.</span>
+                  </div>
+
+                  <div style="border-top: 1px solid var(--admin-border); padding-top: 16px; margin-top: 16px;">
+                    <strong style="font-size: 0.9rem; display: block; margin-bottom: 12px;">Supabase Cloud Database</strong>
+
+                    <div class="form-group" style="margin-bottom: 12px;">
+                      <label for="cfgSupabaseUrl">Supabase Project URL</label>
+                      <input type="text" id="cfgSupabaseUrl" class="form-control" placeholder="https://xyz.supabase.co">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 12px;">
+                      <label for="cfgSupabaseKey">Supabase Anon Key</label>
+                      <input type="password" id="cfgSupabaseKey" class="form-control" placeholder="eyJhbGci...">
+                    </div>
+                  </div>
+
+                  <div style="border-top: 1px solid var(--admin-border); padding-top: 16px; margin-top: 16px;">
+                    <strong style="font-size: 0.9rem; display: block; margin-bottom: 12px;">EmailJS Automated Notification Engine</strong>
+
+                    <div class="form-group" style="margin-bottom: 12px;">
+                      <label for="cfgEmailJsPub">EmailJS Public Key</label>
+                      <input type="text" id="cfgEmailJsPub" class="form-control" placeholder="User / Public Key">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 12px;">
+                      <label for="cfgEmailJsService">EmailJS Service ID</label>
+                      <input type="text" id="cfgEmailJsService" class="form-control" placeholder="service_xxxx">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 12px;">
+                      <label for="cfgEmailJsCustTemp">Customer Confirmation Template ID</label>
+                      <input type="text" id="cfgEmailJsCustTemp" class="form-control" placeholder="template_xxxx">
+                    </div>
+                  </div>
+
+                  <div style="margin-top: 20px; text-align: right;">
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right: Security & Backup -->
+            <div>
+              <div class="admin-card">
+                <div class="card-header">
+                  <h3>Admin Security</h3>
+                </div>
+                <div class="card-body">
+                  <form id="pwdChangeForm">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                      <label for="pwdCurrent">Current Password</label>
+                      <input type="password" id="pwdCurrent" class="form-control" required autocomplete="current-password">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                      <label for="pwdNew">New Password (min 6 characters)</label>
+                      <input type="password" id="pwdNew" class="form-control" required autocomplete="new-password">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                      <label for="pwdConfirm">Confirm New Password</label>
+                      <input type="password" id="pwdConfirm" class="form-control" required autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-outline" style="width: 100%;">Change Admin Password</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="admin-card">
+                <div class="card-header">
+                  <h3>Data Backup &amp; Recovery</h3>
+                </div>
+                <div class="card-body">
+                  <p style="font-size: 0.85rem; color: var(--admin-text-muted); margin-bottom: 16px;">
+                    Export all catalog items, inquiry leads, and custom settings as a portable JSON snapshot.
+                  </p>
+
+                  <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <button type="button" class="btn btn-secondary" id="btnExportBackup" style="width: 100%;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      Download Full JSON Backup
+                    </button>
+
+                    <label class="btn btn-outline" style="width: 100%; cursor: pointer;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                      Restore Data from Backup
+                      <input type="file" id="importBackupInput" accept=".json" style="display: none;">
+                    </label>
+
+                    <button type="button" class="btn btn-outline" id="btnResetDefaults" style="width: 100%; color: #DC2626; border-color: #FCA5A5; margin-top: 10px;">
+                      Reset Catalog to Factory Defaults
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       3. MODAL DIALOGS
+       ========================================================================= -->
+
+  <!-- Full Spec Preview Modal -->
+  <div class="admin-modal-overlay" id="specPreviewModal" role="dialog" aria-modal="true">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="specPreviewTitle">Technical Monograph Analysis</h3>
+        <button type="button" class="admin-modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="admin-modal-body" id="specPreviewContent">
+        <!-- Injected via JavaScript -->
+      </div>
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn-outline modal-close-action">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry Details Modal -->
+  <div class="admin-modal-overlay" id="inquiryDetailModal" role="dialog" aria-modal="true">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3>Commercial Inquiry Details</h3>
+        <button type="button" class="admin-modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="admin-modal-body" id="inquiryDetailContent">
+        <!-- Injected via JavaScript -->
+      </div>
+      <div class="admin-modal-footer">
+        <button type="button" class="btn btn-outline modal-close-action">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="adminToastText">Action completed</span>
+  </div>
+
+  <!-- Admin Controller JavaScript -->
+  <script src="js/admin.js"></script>
+</body>
+</html>

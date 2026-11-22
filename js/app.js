@@ -7,15 +7,16 @@
  * - Pure vanilla JavaScript (zero dependencies)
  * - Zero unicode emojis (Bespoke SVG line icons only)
  * - Robust error handling, form formatting & accessibility
+ * - Dynamic LocalStorage catalog sync with Admin Control Desk
  */
 
 (function () {
   'use strict';
 
   // =========================================================================
-  // 1. PRODUCT MASTER DATA (Rigorous Pharmacopeia & Agro Standards)
+  // 1. DEFAULT MASTER PRODUCTS DATA (Pharmaceutical Excipients & Chemicals)
   // =========================================================================
-  const PRODUCTS_DATA = [
+  const DEFAULT_PRODUCTS_DATA = [
     {
       id: 'ssg',
       name: 'Sodium Starch Glycolate',
@@ -39,103 +40,27 @@
     },
     {
       id: 'colloidal-silica',
-      name: 'Colloidal Silicon Dioxide',
-      latinOrAlt: 'Fumed Silica / Colloidal Silica (Aerosil Equivalent)',
+      name: 'Colloidal Silica Aqueous Sol',
+      latinOrAlt: 'Colloidal Silica Liquid Dispersions / Amorphous Silica Sol',
       category: 'pharma',
-      casOrHs: 'CAS: 112945-52-5',
-      grade: 'USP/NF, BP, EP, Food Grade (E551)',
-      application: 'Glidant, Anti-caking Agent & Moisture Scavenger',
-      packaging: '10 kg / 20 kg Multi-wall Kraft Bags & Fiber Drums',
+      casOrHs: 'CAS: 7631-86-9 / HS: 281122',
+      grade: '(NS6)15, (NS7)15, (NS8)20, (NS8)30, (NS815)30, (NS15)30, (NS15)30LA, (NS14)40, (NS20)40, (NS20)40 LA',
+      application: 'Binder, CMP Wafer Polishing, Refractory, Concrete Densifier, Adhesion & Anti-Blocking',
+      packaging: '25 kg Carboys / 250 kg Drums / 1000 kg IBC / ISO Tank',
       image: 'images/colloidal_silica_glidant.jpg',
-      synopsis: 'High-purity sub-micron fumed silica with an immense specific surface area (~200 m²/g). Eliminates friction between powder particles to achieve uninterrupted flow in high-speed rotary tablet presses.',
+      synopsis: 'High-purity aqueous colloidal silica sols consisting of nanometer-sized amorphous silica particles uniformly suspended in liquid. Exceptional inorganic binder, adhesion promoter, flocculant, and CMP polishing agent available in 10 standard grades across 15% to 40.5% solids.',
       specifications: [
-        { label: 'Chemical Formula', value: 'SiO₂ (Anhydrous Colloidal Silica)' },
-        { label: 'Assay (Ignited basis)', value: '99.0% to 100.5% SiO₂' },
-        { label: 'Specific Surface Area (BET)', value: '175 – 225 m²/g' },
-        { label: 'pH (4% aqueous dispersion)', value: '3.5 to 5.5' },
-        { label: 'Loss on Drying (105°C, 2 hr)', value: 'NMT 2.5%' },
-        { label: 'Loss on Ignition (1000°C)', value: 'NMT 2.0%' },
-        { label: 'Tamped Density', value: 'approx. 40 to 60 g/L' },
-        { label: 'Heavy Metals', value: 'NMT 25 ppm' }
-      ]
-    },
-    {
-      id: 'cumin-seeds',
-      name: 'Cumin Seeds (Jeera)',
-      latinOrAlt: 'Cuminum Cyminum L.',
-      category: 'spices',
-      casOrHs: 'HS Code: 09093129',
-      grade: 'Singapore 99%, Europe 99.5%, Sortex Clean 99.8%',
-      application: 'Culinary, Commercial Spice Blending, Essential Oil Extraction',
-      packaging: '25 kg / 50 kg PP Woven / Multi-ply Paper / Jute Bags',
-      image: 'images/cumin_seeds_jeera.jpg',
-      synopsis: 'Cultivated in the esteemed Saurashtra and Unjha agro-belts of Gujarat. Machine-cleaned and Sortex-sorted with rich natural volatile oil content (>3.0%) and strict adherence to European pesticide limits.',
-      specifications: [
-        { label: 'Purity Level', value: '99.0%, 99.5%, or 99.8% Sortex Clean' },
-        { label: 'Volatile Oil Content', value: 'Min 2.5% to 3.5% (v/w)' },
-        { label: 'Moisture Content', value: 'NMT 8.5% to 9.0%' },
-        { label: 'Total Ash', value: 'NMT 8.0%' },
-        { label: 'Acid Insoluble Ash', value: 'NMT 1.2%' },
-        { label: 'Salmonella & E. Coli', value: 'Absent in 25g' },
-        { label: 'Pesticide Compliance', value: 'EU / ASTA compliant testing verified' }
-      ]
-    },
-    {
-      id: 'coriander-seeds',
-      name: 'Coriander Seeds (Dhania)',
-      latinOrAlt: 'Coriandrum Sativum L.',
-      category: 'spices',
-      casOrHs: 'HS Code: 09092110',
-      grade: 'Eagle Quality, Scooter, Badami, Green Sortex',
-      application: 'Food Processing, Curry Powders, Oleoresin Distillation',
-      packaging: '20 kg / 25 kg / 40 kg PP Bags / Kraft Paper Sacks',
-      image: 'images/indian_spices_export.jpg',
-      synopsis: 'Directly sourced from Gondal and Rajkot commodity hubs. Pristine uniform golden globes boasting intense citrus notes, low extraneous matter (<1%), and excellent grinding yield.',
-      specifications: [
-        { label: 'Purity Grades', value: 'Eagle (98%), Scooter (99%), Sortex (99.5%)' },
-        { label: 'Moisture Content', value: 'NMT 9.0%' },
-        { label: 'Volatile Oil', value: 'Min 0.40% (v/w)' },
-        { label: 'Extraneous Matter', value: 'NMT 1.0%' },
-        { label: 'Splits / Broken Seeds', value: 'NMT 5.0% (Sortex Grade)' },
-        { label: 'Fumigation', value: 'Phosphine / Methyl Bromide Certified' }
-      ]
-    },
-    {
-      id: 'turmeric',
-      name: 'Turmeric (Finger & Powder)',
-      latinOrAlt: 'Curcuma Longa',
-      category: 'spices',
-      casOrHs: 'HS Code: 09103020',
-      grade: 'Salem / Nizamabad / Rajapore (3.0% to 5.0% Curcumin)',
-      application: 'Natural Food Coloring, Nutraceuticals, Culinary Spices',
-      packaging: '25 kg / 50 kg Poly-lined Woven Bags',
-      image: 'images/indian_spices_export.jpg',
-      synopsis: 'High-potency natural turmeric available in double-polished whole fingers or fine micronized mesh powder. Free from synthetic additives, Sudan dyes, and lead chromate.',
-      specifications: [
-        { label: 'Curcumin Content', value: '3.0% to 5.2% (HPLC tested)' },
-        { label: 'Moisture Content', value: 'NMT 10.0%' },
-        { label: 'Total Ash', value: 'NMT 7.0%' },
-        { label: 'Sudan Dye I - IV', value: 'Absent / Below detection threshold' },
-        { label: 'Lead & Heavy Metals', value: 'Within US-FDA and EU food limits' }
-      ]
-    },
-    {
-      id: 'red-chilli',
-      name: 'Dried Red Chilli',
-      latinOrAlt: 'Capsicum Annuum',
-      category: 'spices',
-      casOrHs: 'HS Code: 09042110',
-      grade: 'Teja (S17), S4 Sannam, Byadgi, Kashmiri',
-      application: 'Hot Seasonings, Crushed Pepper Flakes, Capsaicin Oleoresin',
-      packaging: '10 kg / 25 kg Jute Bags / Export Corrugated Cartons',
-      image: 'images/indian_spices_export.jpg',
-      synopsis: 'Naturally sun-dried Indian whole red chillies available stemless or with stem. Varied profiles spanning intense heat (up to 75,000 SHU) to deep vibrant ASTA red color values.',
-      specifications: [
-        { label: 'Heat Index (SHU)', value: '25,000 to 75,000 SHU (variety dependent)' },
-        { label: 'Color Value (ASTA)', value: '60 to 140+ ASTA units' },
-        { label: 'Moisture', value: 'NMT 10.0%' },
-        { label: 'Loose Seeds & Foreign Matter', value: 'NMT 2.0%' },
-        { label: 'Aflatoxin (B1+B2+G1+G2)', value: 'NMT 10 ppb (EU Regulation compliant)' }
+        { label: 'Chemical Formula', value: 'SiO₂ (Nanometer Amorphous Silica Sol in Water)' },
+        { label: 'Silica as SiO₂ Solids', value: '15.0% to 40.5% (Grades 15%, 20%, 30%, 40%)' },
+        { label: 'Nano Particle Size', value: '6 nm to 20 nm (Tailored morphology)' },
+        { label: 'pH Range (at 20°C)', value: '9.50 to 10.50 (Alkaline stabilization)' },
+        { label: 'Specific Gravity (at 20°C)', value: '1.08 to 1.29 g/cm³' },
+        { label: 'Viscosity (B4 Cup at 30°C)', value: '11 to 15 seconds' },
+        { label: 'Specific Surface Area', value: '140 to 450 m²/g min.' },
+        { label: 'Stabilizing Counter Ions', value: 'Sodium (Na⁺), Potassium (K⁺), Ammonium (NH₄⁺ Low Alkali)' },
+        { label: 'Low Alkali (LA) Series', value: '(NS15)30LA & (NS20)40 LA (Na₂O < 0.10% – 0.15% for CMP & Electronics)' },
+        { label: 'Available Grades (10 Sol Grades)', value: '(NS6)15, (NS7)15, (NS8)20, (NS8)30, (NS815)30, (NS15)30, (NS15)30LA, (NS14)40, (NS20)40, (NS20)40 LA' },
+        { label: 'Storage & Handling', value: 'Store in dark HDPE / coated steel closed tanks at 5°C to 35°C (Prevent freezing)' }
       ]
     },
     {
@@ -302,6 +227,38 @@
     }
   ];
 
+  // Helper to retrieve active product catalog synced with Admin panel and localStorage
+  function getProducts() {
+    try {
+      const stored = localStorage.getItem('daxatej_products');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          // Strictly purge any legacy spice data if cached in browser
+          let cleaned = parsed.filter(p => p.category !== 'spices' && !['cumin-seeds', 'coriander-seeds', 'turmeric', 'red-chilli'].includes(p.id));
+
+          // Ensure colloidal-silica contains the rich 10-grade aqueous sol specifications
+          const silicaItem = cleaned.find(p => p.id === 'colloidal-silica');
+          const defaultSilica = DEFAULT_PRODUCTS_DATA.find(p => p.id === 'colloidal-silica');
+          if (silicaItem && defaultSilica && (!silicaItem.grade || !silicaItem.grade.includes('(NS6)15'))) {
+            Object.assign(silicaItem, defaultSilica);
+            localStorage.setItem('daxatej_products', JSON.stringify(cleaned));
+          } else if (cleaned.length !== parsed.length) {
+            localStorage.setItem('daxatej_products', JSON.stringify(cleaned));
+          }
+          return cleaned;
+        }
+      }
+    } catch (e) {
+      console.warn('Error reading products from localStorage:', e);
+    }
+    // Seed default master data without spices
+    try {
+      localStorage.setItem('daxatej_products', JSON.stringify(DEFAULT_PRODUCTS_DATA));
+    } catch (e) {}
+    return DEFAULT_PRODUCTS_DATA;
+  }
+
   // =========================================================================
   // 2. DOM INITIALIZATION & STATE
   // =========================================================================
@@ -309,32 +266,121 @@
   let currentSearchQuery = '';
 
   // =========================================================================
-  // TRADE DESK & SUPABASE CONFIGURATION
+  // TRADE DESK & SUPABASE CONFIGURATION (Synced with Admin Panel)
   // =========================================================================
-  const TRADE_CONFIG = {
-    // Official Daxatej WhatsApp Number
-    whatsappNumber: '917048632009',
-    tradeEmail: 'daxatej.global@gmail.com',
+  function getTradeConfig() {
+    const defaults = {
+      whatsappNumber: '917048632009',
+      tradeEmail: 'daxatej.global@gmail.com',
+      supabaseUrl: 'https://bxfayedljmftaddgpqfe.supabase.co',
+      supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4ZmF5ZWRsam1mdGFkZGdwcWZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3NDEzMzEsImV4cCI6MjEwNzMxNzMzMX0.3rLzXwDiXPaFkdq3aSnXLemrvT_Fn9SF5LGkmY8mSdM',
+      emailjsPublicKey: 'j4pvX0MgYrFH0nrS6',
+      emailjsServiceId: 'service_7pxpfw6',
+      emailjsCustomerTemplateId: 'template_6nrtr08',
+      emailjsAdminTemplateId: ''
+    };
+    try {
+      const saved = localStorage.getItem('daxatej_config');
+      if (saved) {
+        return Object.assign({}, defaults, JSON.parse(saved));
+      }
+    } catch (e) {}
+    return defaults;
+  }
 
-    // Supabase Configuration
-    supabaseUrl: 'https://bxfayedljmftaddgpqfe.supabase.co',
-    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4ZmF5ZWRsam1mdGFkZGdwcWZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3NDEzMzEsImV4cCI6MjEwNzMxNzMzMX0.3rLzXwDiXPaFkdq3aSnXLemrvT_Fn9SF5LGkmY8mSdM',
+  const TRADE_CONFIG = getTradeConfig();
 
-    // EmailJS Configuration (Automated Customer Thank You & Team Notifications)
-    emailjsPublicKey: 'j4pvX0MgYrFH0nrS6',
-    emailjsServiceId: 'service_7pxpfw6',
-    emailjsCustomerTemplateId: 'template_6nrtr08',
-    emailjsAdminTemplateId: ''     // Optional: second template ID to notify admin
-  };
+  // =========================================================================
+  // WHATSAPP URL GENERATION ENGINES
+  // =========================================================================
+
+  /**
+   * Generates official general WhatsApp click-to-chat URL with pre-filled message
+   */
+  function getGeneralWhatsAppUrl() {
+    const phone = TRADE_CONFIG.whatsappNumber ? TRADE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '') : '917048632009';
+    const message = [
+      'Hello DAXATEJ Global,',
+      '',
+      'I found your website and would like to enquire about your export products.',
+      '',
+      'Product of interest: ',
+      'Required quantity: ',
+      'Destination country: ',
+      'Company name: ',
+      '',
+      'Please share your quotation, product specifications, available grades, packaging options and export terms.',
+      '',
+      'Thank you.'
+    ].join('\n');
+
+    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  }
+
+  /**
+   * Generates official product-specific WhatsApp click-to-chat URL with pre-filled message
+   */
+  function getProductWhatsAppUrl(productName) {
+    const phone = TRADE_CONFIG.whatsappNumber ? TRADE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '') : '917048632009';
+    const message = [
+      'Hello DAXATEJ Global,',
+      '',
+      `I am interested in importing ${productName} from India.`,
+      '',
+      'Please share:',
+      'Available grades and technical specifications.',
+      'Latest Certificate of Analysis (COA) and relevant technical documents.',
+      'Price per kg or MT.',
+      'Minimum order quantity.',
+      'Packaging options.',
+      'Sample availability.',
+      'Shipping cost and estimated delivery time.',
+      'FOB, CFR and CIF quotation options.',
+      '',
+      'My company: ',
+      'Destination country: ',
+      'Required quantity: ',
+      '',
+      'Please contact me with your best export quotation.',
+      '',
+      'Thank you.'
+    ].join('\n');
+
+    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  }
+
+  /**
+   * Helper to open WhatsApp conversation safely with user notification and fallback
+   */
+  function openWhatsAppChat(url, targetDescription) {
+    const label = targetDescription || 'DAXATEJ Global (+91 70486 32009)';
+    showToast(`Opening WhatsApp chat with ${label}... Please press Send in WhatsApp to deliver your inquiry.`);
+
+    const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+      window.location.href = url;
+    }
+  }
 
   const elements = {
+    mainHeader: document.getElementById('mainHeader'),
     productGrid: document.getElementById('productGrid'),
     searchInput: document.getElementById('productSearchInput'),
     filterButtons: document.querySelectorAll('.filter-btn'),
     techTabs: document.querySelectorAll('.tech-tab-btn'),
     techPanes: document.querySelectorAll('.tech-pane'),
     rfqForm: document.getElementById('rfqForm'),
+    rfqBuyerName: document.getElementById('rfqBuyerName'),
+    rfqCompany: document.getElementById('rfqCompany'),
+    rfqEmail: document.getElementById('rfqEmail'),
+    rfqPhone: document.getElementById('rfqPhone'),
     rfqProductSelect: document.getElementById('rfqProduct'),
+    rfqQuantity: document.getElementById('rfqQuantity'),
+    rfqIncoterm: document.getElementById('rfqIncoterm'),
+    rfqDestination: document.getElementById('rfqDestination'),
+    rfqNotes: document.getElementById('rfqNotes'),
+    rfqBuyerNameError: document.getElementById('rfqBuyerNameError'),
+    rfqEmailError: document.getElementById('rfqEmailError'),
     rfqEmailBtn: document.getElementById('rfqEmailBtn'),
     rfqWhatsAppBtn: document.getElementById('rfqWhatsAppBtn'),
     specModal: document.getElementById('specModal'),
@@ -350,17 +396,25 @@
     floatingTradePanel: document.getElementById('floatingTradePanel'),
     floatingCloseBtn: document.getElementById('floatingCloseBtn'),
     floatingRfqLink: document.getElementById('floatingRfqLink'),
-    floatingWhatsAppLink: document.getElementById('floatingWhatsAppLink')
+    floatingWhatsAppLink: document.getElementById('floatingWhatsAppLink'),
+    stickyWhatsAppBtn: document.getElementById('stickyWhatsAppBtn')
   };
 
-  // Populate RFQ product dropdown
-  if (elements.rfqProductSelect) {
-    PRODUCTS_DATA.forEach(prod => {
+  // Populate RFQ product dropdown from active catalog
+  function populateRfqDropdown() {
+    if (!elements.rfqProductSelect) return;
+    const currentVal = elements.rfqProductSelect.value;
+    elements.rfqProductSelect.innerHTML = '';
+    const products = getProducts();
+    products.forEach(prod => {
       const option = document.createElement('option');
       option.value = prod.name;
       option.textContent = prod.name;
       elements.rfqProductSelect.appendChild(option);
     });
+    if (currentVal && Array.from(elements.rfqProductSelect.options).some(o => o.value === currentVal)) {
+      elements.rfqProductSelect.value = currentVal;
+    }
   }
 
   // =========================================================================
@@ -370,7 +424,8 @@
     if (!elements.productGrid) return;
 
     const query = currentSearchQuery.toLowerCase().trim();
-    const filtered = PRODUCTS_DATA.filter(prod => {
+    const products = getProducts();
+    const filtered = products.filter(prod => {
       const matchesCategory = (currentCategory === 'all') || (prod.category === currentCategory);
       const searchableString = `${prod.name} ${prod.latinOrAlt} ${prod.casOrHs} ${prod.grade} ${prod.application} ${prod.synopsis}`.toLowerCase();
       const matchesSearch = !query || searchableString.includes(query);
@@ -402,40 +457,41 @@
     }
 
     elements.productGrid.innerHTML = filtered.map(item => {
-      const categoryTagClass = item.category === 'spices' ? 'spices' : (item.category === 'chemical' ? 'chemical' : '');
-      const categoryLabel = item.category === 'pharma' ? 'Pharma Excipient' : (item.category === 'spices' ? 'Gujarat Agro Spice' : 'Specialty Chemical');
+      const categoryTagClass = item.category === 'chemical' ? 'chemical' : '';
+      const categoryLabel = item.category === 'pharma' ? 'Pharma Excipient' : (item.category === 'chemical' ? 'Specialty Chemical' : (item.category ? item.category.toUpperCase() : 'Product'));
+      const productWaUrl = getProductWhatsAppUrl(item.name);
 
       return `
         <article class="product-card" data-id="${item.id}">
           <div class="product-media">
-            <img src="${item.image}" alt="${item.name}" loading="lazy">
+            <img src="${item.image || 'images/pharma_excipients_powder.jpg'}" alt="${item.name}" loading="lazy">
           </div>
 
           <div class="product-meta-strip">
             <span class="product-category-tag ${categoryTagClass}">${categoryLabel}</span>
-            <span class="product-cas-tag">${item.casOrHs}</span>
+            <span class="product-cas-tag">${item.casOrHs || ''}</span>
           </div>
 
           <div class="product-body">
             <h3 class="product-title">${item.name}</h3>
-            <p class="product-latin-name">${item.latinOrAlt}</p>
+            <p class="product-latin-name">${item.latinOrAlt || ''}</p>
 
             <div class="product-specs-list">
               <div class="product-spec-row">
                 <span class="spec-key">Standard:</span>
-                <span class="spec-val">${item.grade}</span>
+                <span class="spec-val">${item.grade || 'Export Standard'}</span>
               </div>
               <div class="product-spec-row">
                 <span class="spec-key">Application:</span>
-                <span class="spec-val">${item.application}</span>
+                <span class="spec-val">${item.application || 'Industrial'}</span>
               </div>
               <div class="product-spec-row">
                 <span class="spec-key">Packaging:</span>
-                <span class="spec-val">${item.packaging}</span>
+                <span class="spec-val">${item.packaging || 'Export Standard'}</span>
               </div>
             </div>
 
-            <p class="product-synopsis">${item.synopsis}</p>
+            <p class="product-synopsis">${item.synopsis || ''}</p>
           </div>
 
           <div class="product-footer">
@@ -445,6 +501,10 @@
             <button type="button" class="btn btn-primary btn-sm quote-product-btn" data-name="${item.name}">
               Request Quote
             </button>
+            <a href="${productWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm whatsapp-product-btn" data-id="${item.id}" data-name="${item.name}" title="Instant WhatsApp Inquiry for ${item.name}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; flex-shrink: 0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              WhatsApp
+            </a>
           </div>
         </article>
       `;
@@ -478,54 +538,63 @@
   // 4. SPECIFICATION MODAL (Readable, Print-ready parameters)
   // =========================================================================
   function openSpecModal(productId) {
-    const product = PRODUCTS_DATA.find(p => p.id === productId);
+    const products = getProducts();
+    const product = products.find(p => p.id === productId);
     if (!product || !elements.specModal || !elements.specModalContent) return;
 
     let specsHtml = '';
     if (product.specifications && product.specifications.length > 0) {
       specsHtml = `
-        <table class="spec-table" style="margin-top: 1rem;">
-          <thead>
-            <tr>
-              <th>Physicochemical Parameter</th>
-              <th>Monograph Standard</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${product.specifications.map(s => `
+        <div class="tech-table-wrapper" style="margin-top: 0.75rem;">
+          <table class="spec-table">
+            <thead>
               <tr>
-                <td>${s.label}</td>
-                <td>${s.value}</td>
+                <th>Physicochemical Parameter</th>
+                <th>Monograph Standard</th>
               </tr>
-            `).join('')}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              ${product.specifications.map(s => `
+                <tr>
+                  <td>${s.label}</td>
+                  <td>${s.value}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
       `;
     }
+
+    const productWaUrl = getProductWhatsAppUrl(product.name);
 
     elements.specModalContent.innerHTML = `
       <div style="margin-bottom: 1.25rem;">
         <span class="eyebrow" style="margin-bottom: 0.25rem;">Product Technical Sheet</span>
-        <h2 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 0.25rem;">${product.name}</h2>
-        <p style="font-style: italic; color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.75rem;">${product.latinOrAlt}</p>
-        <p style="font-size: 0.925rem; color: var(--color-text-secondary); line-height: 1.6;">${product.synopsis}</p>
+        <h2 style="font-family: var(--font-serif); font-size: clamp(1.35rem, 3.2vw, 1.75rem); margin-bottom: 0.25rem;">${product.name}</h2>
+        <p style="font-style: italic; color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.75rem;">${product.latinOrAlt || ''}</p>
+        <p style="font-size: 0.925rem; color: var(--color-text-secondary); line-height: 1.6;">${product.synopsis || ''}</p>
       </div>
 
       <div style="background: var(--color-bg-subtle); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border-subtle); margin-bottom: 1.25rem;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; font-size: 0.85rem;">
-          <div><strong style="color: var(--color-text-main);">Grade / Standard:</strong> <br><span style="color: var(--color-text-secondary);">${product.grade}</span></div>
-          <div><strong style="color: var(--color-text-main);">Registration / CAS:</strong> <br><span style="color: var(--color-text-secondary); font-family: var(--font-mono);">${product.casOrHs}</span></div>
-          <div><strong style="color: var(--color-text-main);">Standard Packing:</strong> <br><span style="color: var(--color-text-secondary);">${product.packaging}</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; font-size: 0.85rem;">
+          <div><strong style="color: var(--color-text-main);">Grade / Standard:</strong> <br><span style="color: var(--color-text-secondary);">${product.grade || 'Export Standard'}</span></div>
+          <div><strong style="color: var(--color-text-main);">Registration / CAS:</strong> <br><span style="color: var(--color-text-secondary); font-family: var(--font-mono);">${product.casOrHs || 'N/A'}</span></div>
+          <div><strong style="color: var(--color-text-main);">Standard Packing:</strong> <br><span style="color: var(--color-text-secondary);">${product.packaging || 'Export Standard'}</span></div>
           <div><strong style="color: var(--color-text-main);">Export Port:</strong> <br><span style="color: var(--color-text-secondary);">Mundra Port / Kandla (Gujarat)</span></div>
         </div>
       </div>
 
-      <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">Laboratory Specifications & COA Limits</h4>
+      <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;">Laboratory Specifications &amp; COA Limits</h4>
       ${specsHtml}
 
       <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
         <button type="button" class="btn btn-outline btn-sm" id="modalCloseActionBtn">Close</button>
-        <button type="button" class="btn btn-primary btn-sm" id="modalInquireActionBtn" data-name="${product.name}">Request COA & Sample Dispatch</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modalInquireActionBtn" data-name="${product.name}">Request RFQ &amp; Samples</button>
+        <a href="${productWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" id="modalWhatsAppActionBtn" title="Instant WhatsApp Inquiry for ${product.name}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px; flex-shrink: 0;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          WhatsApp Inquiry
+        </a>
       </div>
     `;
 
@@ -574,7 +643,7 @@
 
   // Copy email utility
   window.copyTradeEmail = function () {
-    const email = 'daxatej.global@gmail.com';
+    const email = TRADE_CONFIG.tradeEmail || 'daxatej.global@gmail.com';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(email)
         .then(() => showToast('Email copied to clipboard: ' + email))
@@ -611,18 +680,74 @@
     return { buyerName, company, email, phone, product, quantity, incoterm, destination, notes };
   }
 
-  function validateRfqData(data) {
+  function clearRfqErrors() {
+    if (elements.rfqBuyerName) elements.rfqBuyerName.classList.remove('input-error');
+    if (elements.rfqEmail) elements.rfqEmail.classList.remove('input-error');
+    if (elements.rfqBuyerNameError) elements.rfqBuyerNameError.textContent = '';
+    if (elements.rfqEmailError) elements.rfqEmailError.textContent = '';
+  }
+
+  function validateRfqForm(data) {
+    clearRfqErrors();
+    let isValid = true;
+    let firstInvalidField = null;
+
     if (!data.buyerName) {
-      alert('Please enter your contact or representative name.');
-      document.getElementById('rfqBuyerName')?.focus();
-      return false;
+      if (elements.rfqBuyerName) {
+        elements.rfqBuyerName.classList.add('input-error');
+        if (!firstInvalidField) firstInvalidField = elements.rfqBuyerName;
+      }
+      if (elements.rfqBuyerNameError) {
+        elements.rfqBuyerNameError.textContent = 'Please enter your contact or representative name.';
+      }
+      isValid = false;
     }
-    if (!data.email || !data.email.includes('@')) {
-      alert('Please provide a valid trade email address so our export desk can send your formal quotation.');
-      document.getElementById('rfqEmail')?.focus();
-      return false;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!data.email || !emailRegex.test(data.email)) {
+      if (elements.rfqEmail) {
+        elements.rfqEmail.classList.add('input-error');
+        if (!firstInvalidField) firstInvalidField = elements.rfqEmail;
+      }
+      if (elements.rfqEmailError) {
+        elements.rfqEmailError.textContent = 'Please provide a valid trade email address (e.g. name@company.com).';
+      }
+      isValid = false;
     }
-    return true;
+
+    if (!isValid && firstInvalidField) {
+      firstInvalidField.focus();
+    }
+
+    return isValid;
+  }
+
+  // Save inquiry lead locally for Admin Panel management
+  function saveInquiryLocally(data, channel) {
+    try {
+      const raw = localStorage.getItem('daxatej_inquiries');
+      const list = raw ? JSON.parse(raw) : [];
+      const item = {
+        id: 'inq_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+        date: new Date().toISOString(),
+        buyerName: data.buyerName,
+        company: data.company || '',
+        email: data.email,
+        phone: data.phone || '',
+        product: data.product,
+        quantity: data.quantity || '',
+        incoterm: data.incoterm || 'FOB Mundra Port',
+        destination: data.destination || '',
+        notes: data.notes || '',
+        channel: channel,
+        status: 'new'
+      };
+      list.unshift(item);
+      localStorage.setItem('daxatej_inquiries', JSON.stringify(list));
+      console.info('Inquiry lead recorded locally for Admin Panel.');
+    } catch (err) {
+      console.warn('Could not record lead in localStorage:', err);
+    }
   }
 
   // Save inquiry lead asynchronously to Supabase database (if configured)
@@ -733,10 +858,11 @@
   async function handleEmailRfq(e) {
     if (e) e.preventDefault();
     const data = collectRfqFormData();
-    if (!validateRfqData(data)) return;
+    if (!validateRfqForm(data)) return;
 
     showToast('Saving inquiry and preparing export quotation...');
-    await saveInquiryToSupabase(data, 'email');
+    saveInquiryLocally(data, 'email');
+    saveInquiryToSupabase(data, 'email').catch(() => {});
 
     // Attempt automated dispatch via EmailJS if configured
     let emailJsSuccess = false;
@@ -749,10 +875,11 @@
       showToast('Inquiry submitted! Confirmation email sent to your inbox.');
       alert(`Thank you, ${data.buyerName}! Your inquiry for ${data.product} has been successfully submitted.\n\nA confirmation email has been sent to ${data.email}. Our commercial export desk in Rajkot will contact you within 24 hours.`);
       if (elements.rfqForm) elements.rfqForm.reset();
+      clearRfqErrors();
       return;
     }
 
-    // Fallback: If EmailJS is not yet configured, draft official email via client mail app
+    // Fallback: Draft official email via client mail app
     const subject = encodeURIComponent(`Commercial Export RFQ: ${data.product} - ${data.company || data.buyerName}`);
     const bodyText = [
       `To: Daxatej Global - Export Trade Desk (Rajkot, Gujarat, India)`,
@@ -781,38 +908,45 @@
   }
 
   // B. Generate Instant WhatsApp RFQ
-  async function handleWhatsAppRfq(e) {
+  function handleWhatsAppRfq(e) {
     if (e) e.preventDefault();
     const data = collectRfqFormData();
-    if (!validateRfqData(data)) return;
+    if (!validateRfqForm(data)) return;
 
-    showToast('Saving inquiry and redirecting to WhatsApp...');
-    await saveInquiryToSupabase(data, 'whatsapp');
+    // Collect all values actually entered by the user and build structured message
+    const lines = [
+      'Hello DAXATEJ Global,',
+      '',
+      'I would like to request an export quotation for the following consignment:',
+      '',
+      `• Contact Person: ${data.buyerName}`
+    ];
+    if (data.company) lines.push(`• Company: ${data.company}`);
+    lines.push(`• Business Email: ${data.email}`);
+    if (data.phone) lines.push(`• Telephone / WhatsApp: ${data.phone}`);
+    lines.push(`• Product Line: ${data.product}`);
+    if (data.quantity) lines.push(`• Required Quantity: ${data.quantity}`);
+    lines.push(`• Preferred Incoterm: ${data.incoterm}`);
+    if (data.destination) lines.push(`• Destination Port & Country: ${data.destination}`);
+    if (data.notes) lines.push(`• Technical / Packaging Notes: ${data.notes}`);
+    lines.push('');
+    lines.push('Please share your quotation, product specifications, available grades, packaging options and export terms.');
+    lines.push('');
+    lines.push('Thank you.');
 
-    // If EmailJS is configured, dispatch customer thank-you confirmation email in background
+    const message = lines.join('\n');
+    const phone = TRADE_CONFIG.whatsappNumber ? TRADE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '') : '917048632009';
+    const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+    // Save lead locally and in Supabase
+    saveInquiryLocally(data, 'whatsapp');
+    saveInquiryToSupabase(data, 'whatsapp').catch(() => {});
     if (TRADE_CONFIG.emailjsPublicKey && TRADE_CONFIG.emailjsServiceId && TRADE_CONFIG.emailjsCustomerTemplateId) {
       sendInquiryViaEmailJS(data).catch(() => {});
     }
 
-    const message = [
-      `*EXPORT INQUIRY - DAXATEJ GLOBAL*`,
-      `• *Buyer:* ${data.buyerName} (${data.company || 'Direct Importer'})`,
-      `• *Email:* ${data.email}`,
-      data.phone ? `• *Phone:* ${data.phone}` : '',
-      `• *Product:* ${data.product}`,
-      `• *Quantity:* ${data.quantity || 'Consignment Quote'}`,
-      `• *IncoTerm:* ${data.incoterm}`,
-      `• *Destination Port:* ${data.destination || 'Origin Quote Requested'}`,
-      data.notes ? `• *Notes:* ${data.notes}` : ''
-    ].filter(Boolean).join('\n');
-
-    // Official WhatsApp dispatch link
-    const phone = TRADE_CONFIG.whatsappNumber ? TRADE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '') : '';
-    const waUrl = phone 
-      ? `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
-      : `https://wa.me/?text=${encodeURIComponent(message)}`;
-
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    // Open WhatsApp chat directly with target notification and popup fallback
+    openWhatsAppChat(waUrl, 'Commercial Export RFQ');
   }
 
   // =========================================================================
@@ -849,6 +983,48 @@
         if (targetPane) targetPane.classList.add('active');
       });
     });
+
+    // Monograph tab "Request Quote" buttons: preselects product in RFQ & smooth-scrolls
+    document.querySelectorAll('.tech-quote-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const targetProduct = e.currentTarget.getAttribute('data-product');
+        if (targetProduct && elements.rfqProductSelect) {
+          let matched = false;
+          for (let i = 0; i < elements.rfqProductSelect.options.length; i++) {
+            if (elements.rfqProductSelect.options[i].text.toLowerCase().includes(targetProduct.toLowerCase()) ||
+                elements.rfqProductSelect.options[i].value.toLowerCase().includes(targetProduct.toLowerCase())) {
+              elements.rfqProductSelect.selectedIndex = i;
+              matched = true;
+              break;
+            }
+          }
+          if (!matched) {
+            elements.rfqProductSelect.value = targetProduct;
+          }
+        }
+        const rfqSection = document.getElementById('rfq');
+        if (rfqSection) {
+          rfqSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setTimeout(() => {
+          if (elements.rfqBuyerName) elements.rfqBuyerName.focus();
+        }, 500);
+      });
+    });
+
+    // Real-time error clearing on typing in RFQ inputs
+    if (elements.rfqBuyerName) {
+      elements.rfqBuyerName.addEventListener('input', () => {
+        elements.rfqBuyerName.classList.remove('input-error');
+        if (elements.rfqBuyerNameError) elements.rfqBuyerNameError.textContent = '';
+      });
+    }
+    if (elements.rfqEmail) {
+      elements.rfqEmail.addEventListener('input', () => {
+        elements.rfqEmail.classList.remove('input-error');
+        if (elements.rfqEmailError) elements.rfqEmailError.textContent = '';
+      });
+    }
 
     // Modal close triggers
     if (elements.specModalClose) {
@@ -906,21 +1082,31 @@
         }
       });
 
-      // Update floating WhatsApp link if phone number is configured
-      if (elements.floatingWhatsAppLink && TRADE_CONFIG.whatsappNumber) {
-        const phone = TRADE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '');
-        elements.floatingWhatsAppLink.href = `https://wa.me/${phone}?text=${encodeURIComponent('Hello Daxatej Global, I would like to inquire about your products and export terms.')}`;
+      // Update floating WhatsApp link with official prefilled general message
+      if (elements.floatingWhatsAppLink) {
+        elements.floatingWhatsAppLink.href = getGeneralWhatsAppUrl();
+      }
+      if (elements.stickyWhatsAppBtn) {
+        elements.stickyWhatsAppBtn.href = getGeneralWhatsAppUrl();
       }
     }
 
-    // Mobile navigation toggle with backdrop & body scroll lock
+    // Mobile navigation toggle with backdrop & dynamic header offset
     if (elements.mobileMenuBtn && elements.navLinks) {
       function toggleMobileMenu(open) {
         const isOpen = typeof open === 'boolean' ? open : !elements.navLinks.classList.contains('open');
         elements.navLinks.classList.toggle('open', isOpen);
         if (elements.navBackdrop) elements.navBackdrop.classList.toggle('active', isOpen);
         elements.mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        elements.mobileMenuBtn.classList.toggle('active', isOpen);
         document.body.style.overflow = isOpen ? 'hidden' : '';
+
+        // Dynamically anchor drawer directly below the sticky header across all scroll positions
+        if (isOpen && elements.mainHeader) {
+          const headerBottom = elements.mainHeader.getBoundingClientRect().bottom;
+          elements.navLinks.style.top = `${Math.max(0, headerBottom)}px`;
+          elements.navLinks.style.maxHeight = `calc(100vh - ${Math.max(0, headerBottom)}px)`;
+        }
       }
 
       elements.mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
@@ -928,8 +1114,8 @@
         elements.navBackdrop.addEventListener('click', () => toggleMobileMenu(false));
       }
 
-      // Close mobile menu on nav link click
-      elements.navLinks.querySelectorAll('a').forEach(link => {
+      // Close mobile menu on clicking any navigation link or CTA in drawer
+      elements.navLinks.querySelectorAll('a, button').forEach(link => {
         link.addEventListener('click', () => {
           toggleMobileMenu(false);
         });
@@ -938,6 +1124,13 @@
       // Close mobile menu on ESC
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && elements.navLinks.classList.contains('open')) {
+          toggleMobileMenu(false);
+        }
+      });
+
+      // Close mobile menu if resizing back to desktop
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 992 && elements.navLinks.classList.contains('open')) {
           toggleMobileMenu(false);
         }
       });
@@ -965,6 +1158,7 @@
   // =========================================================================
   document.addEventListener('DOMContentLoaded', () => {
     initEmailJS();
+    populateRfqDropdown();
     renderProductCatalog();
     initEventListeners();
   });

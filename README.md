@@ -32,8 +32,7 @@ An authentic, human-designed corporate website for **Daxatej Global**—an inter
      - **Colloidal Silicon Dioxide**: USP/NF, BP, EP, Food E551 glidant.
      - **Microcrystalline Cellulose (MCC)**: PH 101, PH 102, PH 112.
      - **Magnesium Stearate**: Vegetable Grade lubricant.
-     - **Sortex Indian Spices**: Saurashtra Cumin Seeds (Jeera), Gondal Coriander Seeds (Dhania), High-Curcumin Turmeric, Dried Red Chilli (Teja/S17).
-     - **Specialty Chemicals**: Containerized bulk process chemicals.
+     - **Specialty Chemicals**: Containerized bulk process chemicals, Caustic Soda Flakes, Purified Talc, and Citric Acid Monohydrate.
    - Real Gujarat maritime gateways: Mundra Port (APSEZ), Deendayal Port (Kandla), Pipavav Port.
    - IncoTerms 2020 matrix: FOB Mundra, CIF Destination, CFR, EXW Rajkot.
    - Dual RFQ engine: Instant formal email drafting (`daxatej.global@gmail.com`), formatted WhatsApp dispatch, and floating 24/7 trade desk widget.
