@@ -1,6 +1,6 @@
 /**
  * Daxatej Global - International Import & Export Corporate Application
- * Headquarters: Rajkot, Gujarat (PIN: 360410), India
+ * Headquarters: Rajkot, Gujarat, India
  * Trade Desk: daxatej.global@gmail.com
  *
  * Strict Compliance:

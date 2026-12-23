@@ -1,6 +1,6 @@
 # Daxatej Global — Corporate Import & Export Website
 
-An authentic, human-designed corporate website for **Daxatej Global**—an international trade and export firm headquartered in **Rajkot (PIN: 360410), Gujarat, India**.
+An authentic, human-designed corporate website for **Daxatej Global**—an international trade and export firm headquartered in **Rajkot, Gujarat, India**.
 
 ---
 

@@ -1,7 +1,7 @@
 /**
  * Daxatej Global - Administration Portal Engine
  * Full Commercial Catalog & Lead Management Engine
- * Headquarters: Rajkot, Gujarat (PIN: 360410), India
+ * Headquarters: Rajkot, Gujarat, India
  */
 
 (function () {
